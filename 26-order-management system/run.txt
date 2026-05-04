@@ -1,0 +1,19 @@
+Commands to run the Order Management System:
+
+1. To start the backend and frontend:
+   .\mvnw.cmd spring-boot:run
+
+2. To access the application in your browser:
+   http://localhost:8082
+
+
+
+Why do we need mvnw and mvnw.cmd?
+These files are part of the Maven Wrapper. Here is why they are extremely useful:
+
+No Installation Required: You don't need to have Maven manually installed or configured in your system's PATH. The wrapper handles everything.
+Version Consistency: It ensures that everyone working on the project uses the exact same version of Maven. This prevents "it works on my machine" bugs caused by different Maven versions.
+Automatic Setup: When you run .\mvnw.cmd, it checks if the required Maven version is present. If not, it downloads it automatically for you before running the command.
+In short, it makes the project portable and self-contained. You can just grab the code and run it immediately!
+
+Let me know if you have any more questions!

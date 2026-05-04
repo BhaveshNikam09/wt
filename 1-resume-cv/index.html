@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive CV</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Video Background -->
+    <video autoplay muted loop id="bgVideo">
+        <!-- Abstract smooth moving background video from Mixkit -->
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-set-of-plateaus-seen-from-the-sky-in-a-red-sunset-26070-large.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+    </video>
+
+    <!-- Overlay -->
+    <div class="video-overlay"></div>
+
+    <!-- CV Container -->
+    <div class="container cv-container py-5">
+        <div class="row rounded-4 overflow-hidden cv-wrapper">
+            
+            <!-- Left Sidebar -->
+            <div class="col-lg-4 p-5 text-white sidebar-col">
+                <div class="text-center mb-5">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?fit=crop&w=150&h=150" alt="Profile" class="rounded-circle profile-img border border-3 border-white shadow-sm mb-3">
+                    <h2 class="fw-bold mb-1">Alex Carter</h2>
+                    <p class="fs-5 fw-light text-white-50">Frontend Developer</p>
+                </div>
+
+                <div class="contact-info mb-5">
+                    <h4 class="border-bottom border-secondary pb-2 mb-3 text-uppercase fs-6 tracking-wide text-white-50">Contact</h4>
+                    <p class="d-flex align-items-center mb-2"><i class="fas fa-envelope me-3 text-primary-light"></i> alex.carter@example.com</p>
+                    <p class="d-flex align-items-center mb-2"><i class="fas fa-phone me-3 text-primary-light"></i> +1 234 567 890</p>
+                    <p class="d-flex align-items-center mb-2"><i class="fas fa-map-marker-alt me-3 text-primary-light"></i> New York, USA</p>
+                    <p class="d-flex align-items-center mb-0"><i class="fab fa-linkedin me-3 text-primary-light"></i> in/alexcarter</p>
+                </div>
+
+                <div class="skills-info">
+                    <h4 class="border-bottom border-secondary pb-2 mb-3 text-uppercase fs-6 tracking-wide text-white-50">Skills</h4>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>HTML / CSS</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-primary-light" role="progressbar" data-width="90%" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>JavaScript</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-primary-light" role="progressbar" data-width="85%" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>Bootstrap</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-primary-light" role="progressbar" data-width="80%" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>jQuery</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-primary-light" role="progressbar" data-width="75%" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Main Content -->
+            <div class="col-lg-8 p-5 bg-white right-col position-relative">
+                <section class="mb-5 fade-in-section">
+                    <h3 class="fw-bold text-dark mb-3"><span class="text-primary-accent">Profile</span> Summary</h3>
+                    <p class="text-muted lh-lg">
+                        Creative and detail-oriented Frontend Developer with a passion for building responsive, elegant, and user-friendly web applications. Experienced in utilizing modern web technologies to deliver high-quality digital experiences. I thrive on creating intuitive interfaces and writing clean, maintainable code.
+                    </p>
+                </section>
+
+                <section class="mb-5 fade-in-section">
+                    <h3 class="fw-bold text-dark mb-4"><span class="text-primary-accent">Experience</span></h3>
+                    
+                    <div class="experience-item mb-4">
+                        <h5 class="fw-bold mb-1">Senior Web Developer</h5>
+                        <h6 class="text-primary-accent mb-2">Tech Solutions Inc. <span class="text-muted ms-2 fw-normal">| 2020 - Present</span></h6>
+                        <ul class="text-muted">
+                            <li class="mb-1">Led the redesign of the company's flagship product, increasing user engagement by 40%.</li>
+                            <li class="mb-1">Collaborated with UX/UI designers to implement visually appealing and interactive web pages.</li>
+                            <li>Optimized web applications for maximum speed and scalability.</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-item">
+                        <h5 class="fw-bold mb-1">Frontend Engineer</h5>
+                        <h6 class="text-primary-accent mb-2">Creative Agency <span class="text-muted ms-2 fw-normal">| 2017 - 2020</span></h6>
+                        <ul class="text-muted">
+                            <li class="mb-1">Developed and maintained client websites using Bootstrap and jQuery.</li>
+                            <li class="mb-1">Ensured cross-browser compatibility and responsiveness across all devices.</li>
+                            <li>Integrated RESTful APIs to bring dynamic content to the frontend.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="fade-in-section">
+                    <h3 class="fw-bold text-dark mb-4"><span class="text-primary-accent">Education</span></h3>
+                    <div class="education-item">
+                        <h5 class="fw-bold mb-1">Bachelor of Science in Computer Science</h5>
+                        <h6 class="text-primary-accent mb-2">University of Technology <span class="text-muted ms-2 fw-normal">| 2013 - 2017</span></h6>
+                        <p class="text-muted m-0">Graduated with Honors. Specialized in Web Technologies and Human-Computer Interaction.</p>
+                    </div>
+                </section>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

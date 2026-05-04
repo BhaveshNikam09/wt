@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalog | Katha Books</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">Katha Books</a>
+        <div class="links" id="nav-links">
+            <a href="/">Home</a>
+            <a href="/catalog.html">Catalog</a>
+            <a href="/login.html">Login</a>
+            <a href="/register.html" class="btn-primary">Register</a>
+        </div>
+    </nav>
+
+    <main>
+        <h2 style="margin-bottom: 2rem; text-align: center;">Our Book Catalog</h2>
+        <div id="loader" style="text-align:center; color:var(--text-muted);">Loading books...</div>
+        <div class="catalog-grid" id="catalog-grid">
+            <!-- Books will be dynamically injected here -->
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Katha Books. Crafted with care in India.
+    </footer>
+
+    <script>
+        // Setup navbar based on login status
+        const user = localStorage.getItem('user');
+        if (user) {
+            const parsedUser = JSON.parse(user);
+            document.getElementById('nav-links').innerHTML = `
+                <a href="/">Home</a>
+                <a href="/catalog.html">Catalog</a>
+                <span style="margin-left:1.5rem; color:var(--text-muted); font-weight:500;">Hi, ${parsedUser.name}</span>
+                <a href="#" onclick="logout()" style="color:var(--primary); margin-left:1.5rem; font-weight:600;">Logout</a>
+            `;
+        }
+
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.reload();
+        }
+
+        // Fetch books from API
+        async function fetchBooks() {
+            try {
+                const response = await fetch('/api/books');
+                const books = await response.json();
+                
+                const grid = document.getElementById('catalog-grid');
+                document.getElementById('loader').style.display = 'none';
+
+                if (books.length === 0) {
+                    grid.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color:var(--text-muted);">No books available at the moment.</p>';
+                    return;
+                }
+
+                books.forEach(book => {
+                    const card = document.createElement('div');
+                    card.className = 'book-card';
+                    card.innerHTML = `
+                        <img src="${book.imageUrl || 'https://via.placeholder.com/600x400?text=No+Image'}" alt="${book.title}" class="book-image">
+                        <div class="book-content">
+                            <h3 class="book-title">${book.title}</h3>
+                            <div class="book-author">by ${book.author}</div>
+                            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1rem; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;">${book.description}</p>
+                            <div class="book-price">₹${book.price.toFixed(2)}</div>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            } catch (err) {
+                document.getElementById('loader').textContent = 'Failed to load catalog. Please ensure the backend is running.';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', fetchBooks);
+    </script>
+</body>
+</html>

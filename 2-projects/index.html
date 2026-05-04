@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Project Portfolio</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <i class="bi bi-mortarboard-fill me-2"></i>
+                VIT Academic Projects Portfolio
+            </span>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Container -->
+    <div class="dashboard-container">
+        
+        <!-- Navigation Pills -->
+        <ul class="nav nav-pills justify-content-center mb-4" id="portfolioTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="sdp-tab" data-bs-toggle="pill" data-bs-target="#sdp" 
+                        type="button" role="tab" aria-controls="sdp" aria-selected="false">
+                    <i class="bi bi-code-slash me-2"></i>SDP Projects
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="edi-tab" data-bs-toggle="pill" data-bs-target="#edi" 
+                        type="button" role="tab" aria-controls="edi" aria-selected="false">
+                    <i class="bi bi-gear-fill me-2"></i>EDI Projects
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="course-tab" data-bs-toggle="pill" data-bs-target="#course" 
+                        type="button" role="tab" aria-controls="course" aria-selected="false">
+                    <i class="bi bi-book-fill me-2"></i>Course Projects
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="dt-tab" data-bs-toggle="pill" data-bs-target="#dt" 
+                        type="button" role="tab" aria-controls="dt" aria-selected="false">
+                    <i class="bi bi-file-earmark-text-fill me-2"></i>DT (Research Papers)
+                </button>
+            </li>
+        </ul>
+
+        <!-- Profile Section -->
+        <div id="profile-section" class="profile-section">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h2 class="profile-name">Tanvi Girase</h2>
+                        <p class="profile-title">Computer Science Student</p>
+                    </div>
+                </div>
+                <div class="profile-body">
+                    <p class="profile-description">
+                        Welcome to my academic project portfolio! I am a passionate Computer Science student at VIT, 
+                        with a strong interest in software development, enterprise integration, and emerging technologies. 
+                        This portfolio showcases my academic projects across various domains including Software Development Projects (SDP), 
+                        Enterprise Development & Integration (EDI), Course Projects, and Design Thinking Research. 
+                        Through these projects, I have gained hands-on experience in full-stack development, machine learning, 
+                        IoT, database management, and network security.
+                    </p>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <i class="bi bi-code-slash"></i>
+                            <span class="stat-value">2</span>
+                            <span class="stat-label">SDP Projects</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="bi bi-gear-fill"></i>
+                            <span class="stat-value">3</span>
+                            <span class="stat-label">EDI Projects</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="bi bi-book-fill"></i>
+                            <span class="stat-value">6</span>
+                            <span class="stat-label">Course Projects</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="bi bi-file-earmark-text-fill"></i>
+                            <span class="stat-value">2</span>
+                            <span class="stat-label">Research Papers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="portfolioTabContent">
+            
+            <!-- SDP Projects Tab -->
+            <div class="tab-pane fade" id="sdp" role="tabpanel" aria-labelledby="sdp-tab">
+                <h2 class="section-title">
+                    <i class="bi bi-code-slash me-2"></i>Software Development Projects
+                </h2>
+                <div class="row" id="sdp-content">
+                    <!-- Content will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- EDI Projects Tab -->
+            <div class="tab-pane fade" id="edi" role="tabpanel" aria-labelledby="edi-tab">
+                <h2 class="section-title">
+                    <i class="bi bi-gear-fill me-2"></i>Enterprise Development & Integration Projects
+                </h2>
+                <div class="row" id="edi-content">
+                    <!-- Content will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Course Projects Tab -->
+            <div class="tab-pane fade" id="course" role="tabpanel" aria-labelledby="course-tab">
+                <h2 class="section-title">
+                    <i class="bi bi-book-fill me-2"></i>Course Projects
+                </h2>
+                <div class="row" id="course-content">
+                    <!-- Content will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- DT Research Papers Tab -->
+            <div class="tab-pane fade" id="dt" role="tabpanel" aria-labelledby="dt-tab">
+                <h2 class="section-title">
+                    <i class="bi bi-file-earmark-text-fill me-2"></i>Design Thinking & Research Publications
+                </h2>
+                <div id="dt-content">
+                    <!-- Content will be loaded dynamically -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

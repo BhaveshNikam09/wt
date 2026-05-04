@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Operations</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Array Operations</h1>
+
+        <div class="input-section">
+            <p>Enter elements separated by commas:</p>
+            <input type="text" id="mainInput" placeholder="e.g. 50, 10, 40, 20, 30">
+        </div>
+
+        <div class="actions-section">
+            <p class="section-title">Modify & Sort</p>
+            <div class="button-group">
+                <button id="reverseBtn">Reverse</button>
+                <button id="sortAscBtn">Sort Ascending</button>
+                <button id="sortDescBtn">Sort Descending</button>
+            </div>
+
+            <p class="section-title">Search</p>
+            <input type="text" id="searchTarget" placeholder="Enter target element to search (e.g. 40)">
+            <div class="button-group">
+                <button id="linearSearchBtn">Linear Search</button>
+                <!-- <button id="binarySearchBtn">Binary Search</button> -->
+            </div>
+        </div>
+
+        <div class="result-box">
+            <strong>Result:</strong> <span id="mainResult" class="result-text">[ ]</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

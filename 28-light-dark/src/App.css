@@ -1,0 +1,218 @@
+/* ── Google Font ── */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── CSS Variables — Light ── */
+.app-root.light {
+  --bg:          #f4f4f0;
+  --card-bg:     #ffffff;
+  --text-primary:#1a1a2e;
+  --text-muted:  #6b6b80;
+  --accent:      #5c6bc0;
+  --accent-soft: #e8eaf6;
+  --border:      #e0e0ec;
+  --thumb-bg:    #ffffff;
+  --track-off:   #c5cae9;
+  --track-on:    #5c6bc0;
+  --chip-bg:     #eef0fb;
+  --chip-dot:    #5c6bc0;
+  --shadow:      0 8px 32px rgba(92, 107, 192, 0.12);
+}
+
+/* ── CSS Variables — Dark ── */
+.app-root.dark {
+  --bg:          #12121c;
+  --card-bg:     #1e1e2e;
+  --text-primary:#e8e8f0;
+  --text-muted:  #8888a8;
+  --accent:      #7986cb;
+  --accent-soft: #262640;
+  --border:      #2e2e48;
+  --thumb-bg:    #ffffff;
+  --track-off:   #3a3a5c;
+  --track-on:    #7986cb;
+  --chip-bg:     #252540;
+  --chip-dot:    #7986cb;
+  --shadow:      0 8px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Root wrapper ── */
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg);
+  font-family: "Inter", sans-serif;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  padding: 1.5rem;
+}
+
+/* ── Card ── */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.8rem 2.4rem 2.4rem;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: background-color 0.4s ease, border-color 0.4s ease,
+              box-shadow 0.4s ease;
+}
+
+/* ── Icon ring ── */
+.icon-ring {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: var(--accent-soft);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.6rem;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.theme-icon {
+  font-size: 2rem;
+  line-height: 1;
+  transition: transform 0.35s ease;
+  display: block;
+}
+
+.icon-ring:hover .theme-icon {
+  transform: rotate(20deg) scale(1.1);
+}
+
+/* ── Title ── */
+.app-title {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+  margin-bottom: 1.1rem;
+  transition: color 0.4s ease;
+}
+
+/* ── Mode label ── */
+.mode-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-bottom: 0.45rem;
+  transition: color 0.4s ease;
+}
+
+.mode-name {
+  font-weight: 600;
+  color: var(--accent);
+  transition: color 0.4s ease;
+}
+
+/* ── Description ── */
+.mode-description {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 2rem;
+  transition: color 0.4s ease;
+}
+
+/* ── Toggle button ── */
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  padding: 0.72rem 1.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: "Inter", sans-serif;
+  cursor: pointer;
+  transition: background-color 0.4s ease, transform 0.15s ease,
+              box-shadow 0.2s ease;
+  box-shadow: 0 4px 14px rgba(92, 107, 192, 0.28);
+  margin-bottom: 2rem;
+  letter-spacing: 0.01em;
+}
+
+.toggle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(92, 107, 192, 0.38);
+}
+
+.toggle-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Toggle track + thumb ── */
+.btn-track {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  transition: background-color 0.3s;
+}
+
+.btn-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--thumb-bg);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+/* Slide thumb right when dark mode is active */
+.app-root.dark .btn-thumb {
+  transform: translateX(16px);
+}
+
+/* ── Info chips row ── */
+.info-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.info-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--chip-bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.3rem 0.75rem;
+  border-radius: 50px;
+  transition: background-color 0.4s ease, border-color 0.4s ease,
+              color 0.4s ease;
+}
+
+.chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--chip-dot);
+  flex-shrink: 0;
+  transition: background-color 0.4s ease;
+}

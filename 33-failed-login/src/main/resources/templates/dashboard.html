@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Guard - Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container container-large">
+        <div class="dashboard-header">
+            <h2>Welcome, <span th:text="${username}">User</span>!</h2>
+            <form th:action="@{/logout}" method="post" style="margin: 0;">
+                <button type="submit" class="btn btn-secondary">Sign Out</button>
+            </form>
+        </div>
+
+        <div class="dashboard-content">
+            <p><strong>Authentication Successful.</strong></p>
+            <p>You have successfully logged in. If you had any previous failed login attempts, the counter has been reset to zero.</p>
+            <p style="margin-top: 1rem; color: #4b5563; font-size: 0.875rem;">
+                This application tracks failed login attempts and will temporarily lock accounts after 5 consecutive failures.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

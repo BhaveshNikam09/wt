@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katha Books | Discover Indian Literature</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">Katha Books</a>
+        <div class="links" id="nav-links">
+            <a href="/">Home</a>
+            <a href="/catalog.html">Catalog</a>
+            <a href="/login.html">Login</a>
+            <a href="/register.html" class="btn-primary">Register</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>Stories that shape our culture</h1>
+            <p>Welcome to Katha Books. Explore a curated collection of Indian literature, from timeless classics to modern bestsellers.</p>
+            <a href="/catalog.html" class="btn-large">Browse Catalog</a>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 Katha Books. Crafted with care in India.
+    </footer>
+
+    <script>
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = localStorage.getItem('user');
+            if (user) {
+                const parsedUser = JSON.parse(user);
+                document.getElementById('nav-links').innerHTML = `
+                    <a href="/">Home</a>
+                    <a href="/catalog.html">Catalog</a>
+                    <span style="margin-left:1.5rem; color:var(--text-muted); font-weight:500;">Hi, ${parsedUser.name}</span>
+                    <a href="#" onclick="logout()" style="color:var(--primary); margin-left:1.5rem; font-weight:600;">Logout</a>
+                `;
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.reload();
+        }
+    </script>
+</body>
+</html>

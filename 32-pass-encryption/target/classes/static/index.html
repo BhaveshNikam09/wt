@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureAuth — Password Encryption Demo</title>
+    <meta name="description" content="Spring Boot application demonstrating secure BCrypt password encryption for user registration and authentication.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <span class="lock-icon">🔐</span>
+                <span>SecureAuth</span>
+            </div>
+            <p class="tagline">BCrypt Password Encryption — Spring Boot Demo</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Tab Navigation -->
+        <nav class="tab-nav" role="tablist">
+            <button class="tab-btn active" id="tab-register" role="tab" onclick="switchTab('register')">Register</button>
+            <button class="tab-btn" id="tab-login" role="tab" onclick="switchTab('login')">Login</button>
+            <button class="tab-btn" id="tab-users" role="tab" onclick="switchTab('users')">All Users</button>
+        </nav>
+
+        <!-- Registration Panel -->
+        <section class="panel" id="panel-register">
+            <div class="panel-header">
+                <h1>Create Account</h1>
+                <p>Your password is encrypted with BCrypt before being stored in the database.</p>
+            </div>
+
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="reg-username">Username</label>
+                    <input type="text" id="reg-username" placeholder="e.g. john_doe" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" placeholder="e.g. john@example.com" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="reg-password" placeholder="Choose a strong password" required>
+                        <button type="button" class="eye-btn" onclick="togglePwd('reg-password', this)">👁</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" id="registerBtn">Register</button>
+            </form>
+
+            <div id="registerResult" class="result-box hidden"></div>
+        </section>
+
+        <!-- Login Panel -->
+        <section class="panel hidden" id="panel-login">
+            <div class="panel-header">
+                <h2>Sign In</h2>
+                <p>Enter your credentials. BCrypt verifies your password against the stored hash.</p>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" placeholder="Your username" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="login-password" placeholder="Your password" required>
+                        <button type="button" class="eye-btn" onclick="togglePwd('login-password', this)">👁</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" id="loginBtn">Sign In</button>
+            </form>
+
+            <div id="loginResult" class="result-box hidden"></div>
+        </section>
+
+        <!-- Users Panel -->
+        <section class="panel hidden" id="panel-users">
+            <div class="panel-header">
+                <h2>Registered Users</h2>
+                <p>Passwords are stored as BCrypt hashes — the raw password is never saved.</p>
+            </div>
+            <button class="btn-secondary" onclick="loadUsers()">Refresh Users</button>
+            <div id="usersContainer" class="users-list"></div>
+        </section>
+
+    </main>
+
+    <!-- How It Works Section -->
+    <section class="info-section container">
+        <h2 class="info-title">How BCrypt Works</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <span class="step-num">1</span>
+                <h3>Configure Encoder</h3>
+                <p>A <code>BCryptPasswordEncoder</code> bean is registered in <code>SecurityConfig</code>.</p>
+            </div>
+            <div class="info-card">
+                <span class="step-num">2</span>
+                <h3>Encrypt on Register</h3>
+                <p><code>passwordEncoder.encode(raw)</code> hashes the password with a random salt.</p>
+            </div>
+            <div class="info-card">
+                <span class="step-num">3</span>
+                <h3>Store Hash</h3>
+                <p>Only the BCrypt hash is saved in the H2 database — never the plain text.</p>
+            </div>
+            <div class="info-card">
+                <span class="step-num">4</span>
+                <h3>Verify on Login</h3>
+                <p><code>passwordEncoder.matches(raw, hash)</code> securely verifies credentials.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Spring Boot · Spring Security · BCrypt · H2 Database · JPA</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

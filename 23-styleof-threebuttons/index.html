@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Style Switcher</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Include jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body class="theme-light">
+    <div class="container">
+        <header>
+            <h1>Style Switcher</h1>
+            <p>Select a theme to seamlessly restyle all controls.</p>
+        </header>
+
+        <!-- The 3 buttons controlling the style -->
+        <div class="theme-buttons">
+            <button class="theme-btn" data-theme="theme-light">Light Elegance</button>
+            <button class="theme-btn" data-theme="theme-dark">Midnight Dark</button>
+            <button class="theme-btn" data-theme="theme-rose">Rose Blush</button>
+        </div>
+
+        <div class="controls-demo">
+            <h2>Form Controls</h2>
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" class="control" placeholder="Enter your name">
+            </div>
+            
+            <div class="form-group">
+                <label for="options">Account Type</label>
+                <select id="options" class="control">
+                    <option>Personal</option>
+                    <option>Business</option>
+                    <option>Enterprise</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Your Message</label>
+                <textarea id="message" class="control" rows="4" placeholder="Write something meaningful..."></textarea>
+            </div>
+
+            <div class="actions">
+                <button class="action-btn primary-btn control">Submit form</button>
+                <button class="action-btn secondary-btn control">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

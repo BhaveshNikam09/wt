@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library — Book Records</title>
+  <meta name="description" content="Manage and browse your library's book collection." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">📚</span>
+        <div>
+          <h1 class="logo-title">LibraryHub</h1>
+          <p class="logo-sub">Book Records System</p>
+        </div>
+      </div>
+      <div class="header-stats">
+        <span id="total-books">— books in collection</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-layout">
+
+    <!-- Add Book Form -->
+    <section class="card form-card" aria-label="Add a new book">
+      <h2 class="card-title">Add a Book</h2>
+
+      <form id="book-form" novalidate>
+        <div class="form-group">
+          <label for="title">Title</label>
+          <input type="text" id="title" name="title" placeholder="e.g. The Midnight Library" autocomplete="off" required />
+        </div>
+
+        <div class="form-group">
+          <label for="author">Author</label>
+          <input type="text" id="author" name="author" placeholder="e.g. Matt Haig" autocomplete="off" required />
+        </div>
+
+        <div class="form-group">
+          <label for="year">Year Published</label>
+          <input type="number" id="year" name="year" placeholder="e.g. 2020" min="1" max="2026" required />
+        </div>
+
+        <div id="form-error" class="form-error" role="alert" aria-live="polite"></div>
+
+        <button type="submit" id="submit-btn" class="btn-primary">
+          <span class="btn-label">Add Book</span>
+          <span class="btn-loader" hidden>Adding…</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Book List -->
+    <section class="card list-card" aria-label="All books">
+      <div class="list-header">
+        <h2 class="card-title">All Books</h2>
+        <input type="search" id="search-input" placeholder="Search by title or author…" aria-label="Search books" />
+      </div>
+
+      <div id="books-container">
+        <div id="loading-state" class="state-msg">Loading books…</div>
+        <div id="empty-state"   class="state-msg" hidden>No books found.</div>
+        <ul id="book-list" class="book-list"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

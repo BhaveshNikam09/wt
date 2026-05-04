@@ -1,0 +1,178 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap");
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:        #f0ede8;
+  --card-bg:   #1c1c1e;
+  --text-main: #f5f0eb;
+  --text-muted:#9b9693;
+  --accent:    #c8a97e;
+  --stop:      #c0392b;
+  --start:     #27ae60;
+  --radius:    18px;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Page wrapper ── */
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+/* ── Card ── */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 48px 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 420px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* ── Label ── */
+.label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ── Clock face ── */
+.clock-face {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.digit {
+  font-family: "DM Mono", monospace;
+  font-size: 72px;
+  font-weight: 500;
+  color: var(--text-main);
+  line-height: 1;
+  min-width: 92px;
+  text-align: center;
+  letter-spacing: -2px;
+}
+
+.seconds {
+  color: var(--accent);
+}
+
+.colon {
+  font-family: "DM Mono", monospace;
+  font-size: 60px;
+  font-weight: 400;
+  color: var(--text-muted);
+  line-height: 1;
+  padding-bottom: 4px;
+  user-select: none;
+}
+
+/* subtle tick animation on seconds only */
+@keyframes tick-in {
+  0%   { opacity: 0.3; transform: translateY(-3px); }
+  100% { opacity: 1;   transform: translateY(0);    }
+}
+
+.tick {
+  animation: tick-in 0.25s ease-out;
+}
+
+/* ── Date ── */
+.date {
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 0.3px;
+}
+
+/* ── Status badge ── */
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+}
+
+.badge-on {
+  background: #1e3a2a;
+  color: #6fcf97;
+}
+
+.badge-off {
+  background: #3a1e1e;
+  color: #eb5757;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge-on .dot {
+  animation: pulse-green 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse-green {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+
+/* ── Button ── */
+.btn {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  padding: 12px 0;
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: opacity 0.18s ease, transform 0.12s ease;
+}
+
+.btn:hover  { opacity: 0.88; }
+.btn:active { transform: scale(0.97); }
+
+.btn-stop {
+  background: var(--stop);
+  color: #fff;
+}
+
+.btn-start {
+  background: var(--start);
+  color: #fff;
+}
