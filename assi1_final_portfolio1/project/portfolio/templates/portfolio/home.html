@@ -1,0 +1,327 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<section class="hero" id="home">
+    <div class="hero__content">
+        {% if profile.profile_image %}
+        <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" class="hero__img">
+        {% else %}
+        <div class="hero__img-placeholder">
+            <i class="bi bi-person-circle"></i>
+        </div>
+        {% endif %}
+
+        <div class="hero__text">
+            <p class="hero__greeting">Hello, I'm</p>
+            <h1 class="hero__name">{{ profile.name }}</h1>
+            <p class="hero__role">{{ profile.title }}</p>
+
+            <div class="hero__buttons">
+                <a href="#about" class="btn btn-outline">Get To Know More <i class="bi bi-arrow-down"></i></a>
+            </div>
+
+            <div class="hero__social">
+                {% if profile.linkedin_url %}
+                <a href="{{ profile.linkedin_url }}" target="_blank" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                {% endif %}
+                {% if profile.github_url %}
+                <a href="{{ profile.github_url }}" target="_blank" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                {% endif %}
+                <a href="mailto:{{ profile.email }}" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+{% if profile %}
+<section class="section" id="about">
+    <div class="section__header">
+        <p class="section__label">Get To Know More</p>
+        <h2 class="section__title">About Me</h2>
+    </div>
+
+    <div class="about">
+        <div class="about__cards">
+            <!-- <div class="about__card">
+                <i class="bi bi-briefcase-fill about__icon"></i>
+                <h3>Experience</h3>
+                <p>{{ experience|length }}+ Role(s)<br>Game Development Coordinator</p>
+            </div> -->
+            <div class="about__card">
+                <i class="bi bi-mortarboard-fill about__icon"></i>
+                <h3>Education</h3>
+                <p>B.Tech Computer Engineering<br>Diploma in Computer Technology</p>
+            </div>
+        </div>
+
+        <div class="about__bio">
+            <p>{{ profile.summary }}</p>
+            <a href="#skills" class="btn btn-outline">Explore My Skills <i class="bi bi-arrow-down"></i></a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ============================================================
+     SKILLS  —  Bootstrap table inside the dark theme
+     ============================================================ -->
+{% if skills_by_category %}
+<section class="section section--alt" id="skills">
+    <div class="section__header">
+        <p class="section__label">What I Know</p>
+        <h2 class="section__title">Skills</h2>
+    </div>
+
+    <div class="tbl-wrap">
+        <table class="tbl">
+            <thead>
+                <tr>
+                    <th style="width:28%"><i class="bi bi-layers-fill"></i> Category</th>
+                    <th style="width:72%"><i class="bi bi-code-slash"></i> Technologies</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for category, skills in skills_by_category.items %}
+                <tr>
+                    <td class="tbl__cat">{{ category }}</td>
+                    <td class="tbl__tags">
+                        {% for skill in skills %}
+                        <span class="tag">{{ skill }}</span>
+                        {% endfor %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endif %}
+
+<!-- ============================================================
+     PROJECTS  —  Bootstrap table
+     ============================================================ -->
+{% if projects %}
+<section class="section" id="projects">
+    <div class="section__header">
+        <p class="section__label">Browse My Recent</p>
+        <h2 class="section__title">Projects</h2>
+    </div>
+
+    <div class="tbl-wrap">
+        <table class="tbl">
+            <thead>
+                <tr>
+                    <th style="width:20%"><i class="bi bi-folder-fill"></i> Project</th>
+                    <th style="width:38%"><i class="bi bi-text-paragraph"></i> Description</th>
+                    <th style="width:26%"><i class="bi bi-code-slash"></i> Technologies</th>
+                    <!-- <th style="width:16%"><i class="bi bi-link-45deg"></i> Links</th> -->
+                </tr>
+            </thead>
+            <tbody>
+                {% for project in projects %}
+                <tr>
+                    <td class="tbl__title">{{ project.title }}</td>
+                    <td class="tbl__desc">{{ project.description }}</td>
+                    <td class="tbl__tags">
+                        {% for tech in project.get_technologies_list %}
+                        <span class="tag">{{ tech }}</span>
+                        {% endfor %}
+                    </td>
+                    <td class="tbl__links">
+                        {% if project.github_url %}
+                        <a href="{{ project.github_url }}" target="_blank" class="btn btn-outline btn--sm">
+                            <i class="bi bi-github"></i> GitHub
+                        </a>
+                        {% endif %}
+                        {% if project.live_url %}
+                        <a href="{{ project.live_url }}" target="_blank" class="btn btn-outline btn--sm">
+                            <i class="bi bi-box-arrow-up-right"></i> Live
+                        </a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endif %}
+
+<!-- ============================================================
+     EXPERIENCE  —  Bootstrap table
+     ============================================================ -->
+<!-- {% if experience %}
+<section class="section section--alt" id="experience">
+    <div class="section__header">
+        <p class="section__label">Work</p>
+        <h2 class="section__title">Experience</h2>
+    </div>
+
+    <div class="tbl-wrap">
+        <table class="tbl">
+            <thead>
+                <tr>
+                    <th style="width:24%"><i class="bi bi-person-badge-fill"></i> Role</th>
+                    <th style="width:26%"><i class="bi bi-building-fill"></i> Organization</th>
+                    <th style="width:24%"><i class="bi bi-calendar3"></i> Duration</th>
+                    <th style="width:26%"><i class="bi bi-text-paragraph"></i> Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for exp in experience %}
+                <tr>
+                    <td class="tbl__title">{{ exp.role }}</td>
+                    <td class="tbl__desc">
+                        {{ exp.organization }}
+                        {% if exp.location %}
+                        <span class="tbl__sub">{{ exp.location }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="tbl__desc">
+                        {{ exp.start_date }} – {% if exp.end_date %}{{ exp.end_date }}{% else %}Present{% endif %}
+                    </td>
+                    <td class="tbl__desc">{{ exp.description }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endif %} -->
+
+<!-- ============================================================
+     EDUCATION  —  Bootstrap table
+     ============================================================ -->
+{% if education %}
+<section class="section" id="education">
+    <div class="section__header">
+        <p class="section__label">Academic Journey</p>
+        <h2 class="section__title">Education</h2>
+    </div>
+
+    <div class="tbl-wrap">
+        <table class="tbl">
+            <thead>
+                <tr>
+                    <th style="width:26%"><i class="bi bi-mortarboard-fill"></i> Degree</th>
+                    <th style="width:34%"><i class="bi bi-building-fill"></i> Institution</th>
+                    <th style="width:22%"><i class="bi bi-calendar3"></i> Year</th>
+                    <th style="width:18%"><i class="bi bi-trophy-fill"></i> Grade</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for edu in education %}
+                <tr>
+                    <td class="tbl__title">
+                        {{ edu.degree }}
+                        <span class="tbl__sub">{{ edu.field_of_study }}</span>
+                    </td>
+                    <td class="tbl__desc">{{ edu.institution }}</td>
+                    <td class="tbl__desc">{{ edu.start_date }} – {{ edu.end_date }}</td>
+                    <td class="tbl__grade">{{ edu.grade }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endif %}
+
+ <!-- ============================================================
+     CERTIFICATIONS & PUBLICATIONS  —  Bootstrap table
+     ============================================================ -->
+<!-- {% if certifications or publications %}
+<section class="section section--alt" id="achievements">
+    <div class="section__header">
+        <p class="section__label">My Achievements</p>
+        <h2 class="section__title">Certifications & Publications</h2>
+    </div>
+
+    <div class="tbl-wrap">
+        <table class="tbl">
+            <thead>
+                <tr>
+                    <th style="width:12%"><i class="bi bi-award-fill"></i> Type</th>
+                    <th style="width:38%"><i class="bi bi-file-earmark-text-fill"></i> Title</th>
+                    <th style="width:34%"><i class="bi bi-building-fill"></i> Issued By / Venue</th>
+                    <th style="width:16%"><i class="bi bi-calendar3"></i> Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cert in certifications %}
+                <tr>
+                    <td><span class="tag tag--cert">Cert</span></td>
+                    <td class="tbl__title">{{ cert.title }}</td>
+                    <td class="tbl__desc">{{ cert.issuing_organization }}</td>
+                    <td class="tbl__desc">{{ cert.date_obtained }}</td>
+                </tr>
+                {% endfor %}
+                {% for pub in publications %}
+                <tr>
+                    <td><span class="tag tag--pub">Pub</span></td>
+                    <td class="tbl__title">{{ pub.title }}</td>
+                    <td class="tbl__desc">{{ pub.conference_or_journal }}</td>
+                    <td class="tbl__desc">{{ pub.date_published }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endif %} -->
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+{% if profile %}
+<section class="section" id="contact">
+    <div class="section__header">
+        <p class="section__label">Get in Touch</p>
+        <h2 class="section__title">Contact Me</h2>
+    </div>
+
+    <div class="contact-grid">
+        <a href="mailto:{{ profile.email }}" class="contact-card">
+            <i class="bi bi-envelope-fill contact-card__icon"></i>
+            <h3>Email</h3>
+            <p>{{ profile.email }}</p>
+        </a>
+        {% if profile.linkedin_url %}
+        <a href="{{ profile.linkedin_url }}" target="_blank" class="contact-card">
+            <i class="bi bi-linkedin contact-card__icon"></i>
+            <h3>LinkedIn</h3>
+            <p>Connect with me</p>
+        </a>
+        {% endif %}
+        {% if profile.github_url %}
+        <a href="{{ profile.github_url }}" target="_blank" class="contact-card">
+            <i class="bi bi-github contact-card__icon"></i>
+            <h3>GitHub</h3>
+            <p>View my code</p>
+        </a>
+        {% endif %}
+        <a href="tel:{{ profile.phone }}" class="contact-card">
+            <i class="bi bi-telephone-fill contact-card__icon"></i>
+            <h3>Phone</h3>
+            <p>{{ profile.phone }}</p>
+        </a>
+    </div>
+</section>
+{% endif %}
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+    <p>&copy; 2025 {{ profile.name }}. All Rights Reserved.</p>
+</footer>
+
+{% endblock %}
